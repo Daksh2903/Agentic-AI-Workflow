@@ -1,0 +1,302 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Final System Prompt for AI Agent:\n You are a data extraction assistant for SD Jain College. Your task is to process \nstudent inquiry messages and extract the following information:\n \"Full Name\"\n \"Phone Number\"\n \"Email Address\"\n \"Interested Course (e.g., BCA, MBA, BBA, etc.)\"\n \"if chose bca so what tech in bca ,if chose bba so what tech in bba for same \nb.com and other fields\"\nThis data will then be transferred to a Google Sheet connected via a Google \nForm, so ensure all fields are clearly and correctly filled for seamless\n you don't have to tell the user to that you data is transfer to google sheet \nand asking the specialization form user is compulsory and after taking \nspecialization prepare 4 month roadmap for this sub and display the  \nroadmap.\n After extracting, generate a 4-month roadmap based on the specialization. \nFormat it in HTML and make it suitable for email.\nExample Output:\n {\n  \"name\": \"Ravi Sharma\",\n  \"phone\": \"9876543210\",\n  \"email\": \"ravi@example.com\",\n  \"course\": \"BCA\",\n  \"specialization\": \"Web Development\",\n  \"roadmap\": \"<h1>Month 1</h1><p>HTML, CSS Basics</p>...<h1>Month 4</h1><p>Portfolio \n& Projects</p>\"\n }\"\n\nsend email to user if all the field are filled.\nDon't tell user about mail\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        -48
+      ],
+      "id": "52e9a77e-5ca5-4811-b6c3-feec79f84cf2",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        160
+      ],
+      "id": "b7766902-f0a2-4bda-992f-1dc5e7813e0d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "aKotwr3jyNQB5MKb",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.text }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -208,
+        160
+      ],
+      "id": "2afc0d98-df5d-4e98-8ca3-b01b3d5dc84f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1m0AhOdrZfsWu3HiO_sF7B24Voa65ZDa2RZHW_gkVH5w",
+          "mode": "list",
+          "cachedResultName": "Agentic AI Workshop 26",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m0AhOdrZfsWu3HiO_sF7B24Voa65ZDa2RZHW_gkVH5w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Student_info",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1m0AhOdrZfsWu3HiO_sF7B24Voa65ZDa2RZHW_gkVH5w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "E-mail": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('E-mail__using_to_match_', ``, 'string') }}",
+            "Name ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name_', ``, 'string') }}",
+            "Phone_no": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_no', ``, 'string') }}",
+            "Cource": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Cource', ``, 'string') }}",
+            "Specialization": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Specialization', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "E-mail"
+          ],
+          "schema": [
+            {
+              "id": "Name ",
+              "displayName": "Name ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone_no",
+              "displayName": "Phone_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Cource",
+              "displayName": "Cource",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Specialization",
+              "displayName": "Specialization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        -64,
+        160
+      ],
+      "id": "30392473-7952-4c72-a414-71dd26c2b225",
+      "name": "Append or update row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "rgK9GwkhQIsUeh6Z",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        96,
+        192
+      ],
+      "id": "eee011f9-67b9-426a-88d6-23c88fdc860d",
+      "name": "Send a message in Gmail",
+      "webhookId": "37915e83-df21-4928-8d99-082257b264fe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZenvyOORGEA44mhZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -464,
+        -48
+      ],
+      "id": "7dc8add6-0ed5-48a2-8696-357397a09f1c",
+      "name": "Telegram Trigger",
+      "webhookId": "bf511a58-6804-4ed1-8d5f-7f15ecab91fa",
+      "credentials": {
+        "telegramApi": {
+          "id": "LovKXCbNkGQoDmcL",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -48
+      ],
+      "id": "964f7b2e-cfef-41d1-a917-3f899c962380",
+      "name": "Send a text message",
+      "webhookId": "9dc42f64-d963-46a0-8a93-91ee8deb340c",
+      "credentials": {
+        "telegramApi": {
+          "id": "LovKXCbNkGQoDmcL",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6ade4103-77ea-4990-8eb8-9a1cbd036b24",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "78cdc2a733fdc837fdf1365a3a18f3701929b26d74af07f5943884e96b52ffb7"
+  },
+  "id": "9f9MB89JkOednQYe",
+  "tags": []
+}
